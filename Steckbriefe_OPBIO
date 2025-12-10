@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ökosystem rund um das LJBM</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom, #d8f3dc, #fefae0);
+      margin: 0;
+      padding: 0;
+      color: #2b463c;
+      text-align: center;
+    }
+
+    header {
+      background: #95d5b2;
+      padding: 30px 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .section {
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-top: 30px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      color: #1b4332;
+      font-size: 1.6em;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .bee {
+      position: absolute;
+      width: 40px;
+      animation: fly 10s linear infinite;
+      z-index: 10;
+    }
+
+    @keyframes fly {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(80vw, 10vh) rotate(10deg); }
+      50% { transform: translate(40vw, 30vh) rotate(-10deg); }
+      75% { transform: translate(70vw, 60vh) rotate(20deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background: #52b788;
+      color: white;
+      border-radius: 15px 15px 0 0;
+    }
+
+    canvas {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌿 Ökosystem rund um das LJBM 🐝</h1>
+    <p>Entdecke die Natur, die uns umgibt!</p>
+  </header>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Bee_cartoon.svg" alt="Biene" class="bee">
+
+  <section class="section">
+    <h2>🏞️ Das Ökosystem</h2>
+    <p>Rund um das Lycée Josy Barthel Mamer liegt eine wunderschöne Mischung aus Wiesen, kleinen Wäldern und Bächen. Hier leben zahlreiche Tier- und Pflanzenarten: Amseln, Eichhörnchen, Bienen und viele mehr. Diese Landschaft zeigt, wie sich Natur und menschliche Nutzung überschneiden können.</p>
+  </section>
+
+  <section class="section">
+    <h2>🐝 Die Honigbiene (Apis mellifera)</h2>
+    <p>Die Honigbiene ist ein fleißiger Bestäuber. Sie sorgt dafür, dass Blumen, Obstbäume und Gemüsepflanzen Früchte tragen. Eine einzige Biene besucht bis zu 2.000 Blüten am Tag!</p>
+  </section>
+
+  <section class="section">
+    <h2>⚠️ Bedrohung: Weniger Blühpflanzen & Pestizide</h2>
+    <p>Immer mehr Wiesen werden gemäht oder bebaut. Dazu kommen Pestizide, die Insekten schaden. Dadurch finden Bienen immer weniger Nahrung. Wenn sie verschwinden, leidet das gesamte Ökosystem. Lösungen: Blühflächen schaffen, keine Chemie nutzen, Insektenhotels aufstellen!</p>
+  </section>
+
+  <section class="section">
+    <h2>🌼 Aktivität: Werde Bienen-Detektiv!</h2>
+    <p>Erkunde das Gelände rund um das LJBM. Entdecke Pflanzen, beobachte Insekten und erkenne, wie alles miteinander verbunden ist. Danach könnt ihr Samenbälle basteln und eine kleine Blühfläche anlegen!</p>
+  </section>
+
+  <footer>
+    <h3>📱 Scanne den QR-Code, um diese Seite zu öffnen:</h3>
+    <canvas id="qrcode"></canvas>
+    <p>Gemeinsam für mehr Biodiversität 🌸</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js"></script>
+  <script>
+    // QR-Code erzeugen
+    const url = window.location.href;
+    QRCode.toCanvas(document.getElementById("qrcode"), url, { width: 120 }, function (error) {
+      if (error) console.error(error);
+    });
+  </script>
+</body>
+</html>
